@@ -103,7 +103,7 @@ gem 'application_insights', git: 'https://github.com/microsoft/ApplicationInsigh
 gem 'et_azure_insights', '1.0.2', git: 'https://github.com/hmcts/et-azure-insights.git', tag: 'v1.0.2'
 
 gem 'et_gds_design_system', git: 'https://github.com/hmcts/et_gds_design_system.git', tag: 'v8.0.6'
-gem 'vite_rails', '~> 3.0.19'
+gem 'vite_rails', '~> 3.0'
 
 gem "propshaft", "~> 1.1"
 

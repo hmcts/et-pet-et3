@@ -10,10 +10,11 @@ ENV NODE_OPTIONS=--openssl-legacy-provider
 ENV MISE_DISABLE_TOOLS=ruby
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN apk add --no-cache bash libpq-dev tzdata shared-mime-info libc6-compat libffi-dev yaml-dev && \
-  apk add --no-cache --virtual .build-tools git build-base curl-dev nodejs yarn linux-headers && \
+  apk add --no-cache --virtual .build-tools git build-base curl-dev linux-headers && \
   cd /home/app/et3 && \
   MISE_NODE_COMPILE=false mise install node && \
   gem install bundler && \
+  mise exec -- yarn install && \
   bundle config set without 'test development' && \
   bundle config set with 'assets production' && \
   bundle config set deployment 'true' && \

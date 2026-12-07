@@ -229,6 +229,7 @@ RSpec.feature "Fill in whole form", :js do
               expect(request_body["data"][0]["data"]["case_number"]).to eql @respondent.case_number
               expect(request_body["data"][0]["data"]["claimants_name"]).to eql @claimant.claimants_name
               expect(request_body["data"][0]["data"]["agree_with_early_conciliation_details"]).to be false
+              expect(Time.zone.parse(request_body["data"][0]["data"]["date_of_receipt"])).to be_within(1.minute).of Time.zone.now.utc
               expect(request_body["data"][0]["data"]["disagree_conciliation_reason"]).to eql @claimant.disagree_conciliation_reason
               expect(request_body["data"][0]["data"]["agree_with_employment_dates"]).to eql({ no: 'false', yes: 'true', not_applicable: 'not_applicable' }[@claimant.agree_with_employment_dates])
               expect(Date.parse(request_body["data"][0]["data"]["employment_start"]).strftime('%d/%m/%Y')).to eql @claimant.employment_start

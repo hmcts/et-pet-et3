@@ -15,6 +15,7 @@ class ConfirmationOfSuppliedDetailsController < ApplicationController
     @confirmation_of_supplied_details = ConfirmationOfSuppliedDetails.new(confirmation_of_supplied_details_params)
     if @confirmation_of_supplied_details.valid?
       current_store.hash_store[:confirmation_of_supplied_details_answers] = @confirmation_of_supplied_details.to_h
+      current_store.hash_store[:date_of_receipt] = Time.zone.now.utc
       current_store.save
       result = EtApiHandler.submit(current_store.hash_store)
       if result.valid?

@@ -183,6 +183,7 @@ class EtApiHandler
         case_number: full_hash.dig(:respondents_detail_answers, :case_number),
         claimants_name: full_hash.dig(:claimants_detail_answers, :claimants_name),
         agree_with_early_conciliation_details: full_hash.dig(:claimants_detail_answers, :agree_with_early_conciliation_details),
+        date_of_receipt: full_hash[:date_of_receipt],
         disagree_conciliation_reason: full_hash.dig(:claimants_detail_answers, :disagree_conciliation_reason),
         agree_with_employment_dates: full_hash.dig(:claimants_detail_answers, :agree_with_employment_dates),
         employment_start: full_hash.dig(:claimants_detail_answers, :employment_start),
